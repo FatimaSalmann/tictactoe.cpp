@@ -8,7 +8,8 @@ void gotoXY(int x, int y) {
     COORD coord;
     coord.X = x;
     coord.Y = y;
-    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord); // moves the cursor to the desired x and y position for a specific input
+    
 }
 
 void drawGrid() {
@@ -22,12 +23,12 @@ void drawGrid() {
 
 bool checkWin() {
     int w[8][3] = {
-        {0,1,2},{3,4,5},{6,7,8},
+        {0,1,2},{3,4,5},{6,7,8}, // checks winning combos
         {0,3,6},{1,4,7},{2,5,8},
         {0,4,8},{2,4,6}
     };
 
-    for (int i = 0; i < 8; i++)
+    for (int i = 0; i < 8; i++)  // checks if all winning combos have the same player
         if (board[w[i][0]] == board[w[i][1]] &&
             board[w[i][1]] == board[w[i][2]])
             return true;
@@ -35,14 +36,14 @@ bool checkWin() {
     return false;
 }
 
-bool checkTie() {
-    for (int i = 0; i < 9; i++)
+bool checkTie() {    // checks if the whole board is full ( koi space khali nhi hai and nobody won )
+    for (int i = 0; i < 9; i++) 
         if (board[i] != 'X' && board[i] != 'O')
             return false;
     return true;
 }
 
-// Place a move on the grid
+// Place a move on the grid ( all cases )
 void placeMoveOnGrid(int pos, char symbol) {
     int x, y;
 
@@ -62,10 +63,10 @@ void placeMoveOnGrid(int pos, char symbol) {
     cout << symbol;
 }
 
-// Reset board to numbers
+// Reset board to numbers ( for play again or end game )
 void resetBoard() {
     for (int i = 0; i < 9; i++)
-        board[i] = '1' + i;
+        board[i] = '1' + i; // bcz loop is starting from 0
 }
 
 int main() {
@@ -81,10 +82,9 @@ int main() {
         player = 'X'; // X starts first
 
         while (true) {
-            // Each player has a fixed prompt line
-            int promptLine = (player == 'X') ? 7 : 8;
+            int promptLine = (player == 'X') ? 7 : 8; // X ki prompt line is always first
 
-            // Clear previous input on that line
+            // to clear the prev input on the prompt line
             gotoXY(0, promptLine);
             cout << "                                    ";
 
@@ -93,15 +93,15 @@ int main() {
             cout << "Player " << player << "'s turn. Enter move (1-9): ";
             cin >> move;
 
-            // Check validity
+            // Check validity ( koi invalid move tou nhi hai)
             if (move < 1 || move > 9 || board[move-1] == 'X' || board[move-1] == 'O') {
                 // Show invalid message below the prompt line
                 gotoXY(0, 9);
                 cout << "Invalid move! Try again.         ";
-                continue; // Player stays the same
+                continue; // Player stays the same( to enter a vlid input)
             }
 
-            // Placing move
+            // Placing move on the grid
             board[move-1] = player;
             placeMoveOnGrid(move, player);
 
@@ -110,7 +110,7 @@ int main() {
             cout << "                                    ";
 
             
-            if (checkWin()) {
+            if (checkWin()) { // declare winner 
                 gotoXY(0, 10);
                 cout << "Player " << player << " wins!                 \n";
                 break;
@@ -121,7 +121,7 @@ int main() {
                 break;
             }
 
-            player = (player == 'X') ? 'O' : 'X';
+            player = (player == 'X') ? 'O' : 'X'; // switch between players ( if player is X , then switch to O warna switch to X)
         }
 
         gotoXY(0, 11);
@@ -133,5 +133,4 @@ int main() {
     cout << "Thanks for playing!\n";
     return 0;
 }
-
 
